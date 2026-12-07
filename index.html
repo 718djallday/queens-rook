@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="The Queen's Rook — a fully automated trading strategy that runs on your own Upscale account. Starting at $49. Fill out the form and you will be contacted in writing." />
+    <link rel="icon" href="data:," />
+    <title>The Queen's Rook — Automated Trading Strategy</title>
+    <style>
+      :root {
+        --bg-deep: #04122e;
+        --bg-mid: #07265c;
+        --bg-bright: #0b3d91;
+        --cyan: #22d3ee;
+        --cyan-bright: #4de8ff;
+        --gold: #d4af37;
+        --ink: #0a1a33;
+        --ink-soft: #3c4f6e;
+        --card: #ffffff;
+        --field-border: #b9c8dd;
+        --field-bg: #f4f8fd;
+        --accent: #0b5ed7;
+        --accent-dark: #0848a8;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: #eaf4ff;
+        background:
+          radial-gradient(1100px 600px at 85% -10%, rgba(34, 211, 238, 0.22), rgba(34, 211, 238, 0) 60%),
+          radial-gradient(900px 700px at -10% 110%, rgba(11, 94, 215, 0.35), rgba(11, 94, 215, 0) 60%),
+          linear-gradient(160deg, var(--bg-bright) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+      header.top {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        justify-content: space-between; gap: 6px 20px; margin-bottom: 22px;
+      }
+      header.top .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.01em; color: #ffffff; }
+      header.top .brand span { color: var(--gold); }
+      header.top .handle { font-size: 1rem; font-weight: 600; color: #bfe3ff; }
+
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
+      @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+      .card {
+        background: var(--card); color: var(--ink); border-radius: var(--radius);
+        padding: 30px 30px 34px; box-shadow: 0 24px 60px rgba(0, 6, 24, 0.45);
+      }
+      .card h1 { margin: 0 0 6px; font-size: 1.65rem; line-height: 1.2; font-weight: 800; color: var(--ink); }
+      .card h2 { margin: 26px 0 10px; font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+      .card h2:first-child { margin-top: 0; }
+      .price-line { margin: 0 0 18px; font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+      .form-intro { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.5; color: var(--ink); }
+      .writing-note { margin: 0 0 22px; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+      .writing-note strong { color: var(--ink); }
+      .card p.body { font-size: 1rem; line-height: 1.55; color: var(--ink); margin: 0 0 12px; }
+      .card p.soft { color: var(--ink-soft); }
+
+      form { display: grid; gap: 18px; }
+      .field label { display: block; font-weight: 700; font-size: 0.98rem; margin-bottom: 7px; color: var(--ink); }
+      .field input, .field select {
+        width: 100%; padding: 12px 14px; font-size: 1rem; color: var(--ink);
+        background: var(--field-bg); border: 1.5px solid var(--field-border); border-radius: 10px;
+      }
+      .field input:focus, .field select:focus { outline: 2px solid var(--cyan); border-color: var(--accent); }
+      .hint { margin: 6px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+      button.submit {
+        margin-top: 4px; padding: 15px 20px; font-size: 1.08rem; font-weight: 800; color: #fff;
+        background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+        border: 0; border-radius: 10px; cursor: pointer;
+      }
+      button.submit:hover { filter: brightness(1.08); }
+      button.submit:disabled { opacity: 0.65; cursor: default; }
+
+      .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 6px; }
+      @media (max-width: 560px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+      .tile { background: var(--field-bg); border: 1.5px solid var(--field-border); border-radius: 10px; padding: 14px 12px; text-align: center; }
+      .tile .k { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; color: var(--ink-soft); text-transform: uppercase; }
+      .tile .v { font-size: 1.12rem; font-weight: 800; color: var(--ink); margin-top: 4px; }
+      .tile .s { font-size: 0.82rem; color: var(--ink-soft); margin-top: 2px; line-height: 1.35; }
+
+      .perf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      @media (max-width: 560px) { .perf { grid-template-columns: minmax(0, 1fr); } }
+      .perf .stat { background: #0a1a33; color: #eaf4ff; border-radius: 10px; padding: 16px; }
+      .perf .stat .n { font-size: 1.7rem; font-weight: 800; color: var(--cyan-bright); }
+      .perf .stat .d { font-size: 0.92rem; line-height: 1.45; color: #bfe3ff; margin-top: 4px; }
+
+      .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .versus { grid-template-columns: minmax(0, 1fr); } }
+      .versus .box { border-radius: 10px; padding: 16px; border: 1.5px solid var(--field-border); background: var(--field-bg); }
+      .versus .box.good { border-color: #1d9e75; background: #eefaf4; }
+      .versus .box.bad { border-color: #d64545; background: #fdf1f1; }
+      .versus .box .t { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+      .versus .box.good .t { color: #14714f; }
+      .versus .box.bad .t { color: #a02c2c; }
+      .versus .box p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; }
+      .versus .box p:last-child { margin-bottom: 0; font-weight: 700; }
+
+      ol.get, ol.steps { margin: 0; padding-left: 20px; }
+      ol.get li, ol.steps li { margin-bottom: 12px; line-height: 1.5; font-size: 1rem; }
+      ol.get li strong, ol.steps li strong { display: block; font-size: 1.02rem; }
+      ol.get li span, ol.steps li span { color: var(--ink-soft); font-size: 0.95rem; }
+
+      .tiers { display: grid; gap: 12px; }
+      .tier {
+        display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px;
+        border: 1.5px solid var(--field-border); background: var(--field-bg); border-radius: 10px; padding: 14px 16px;
+      }
+      .tier .who { font-weight: 800; font-size: 1.02rem; }
+      .tier .amt { font-weight: 800; font-size: 1.25rem; color: var(--accent); white-space: nowrap; }
+      .tier .amt small { font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); }
+      .maint-note { font-size: 0.92rem; color: var(--ink-soft); margin: 10px 0 0; line-height: 1.5; }
+
+      .check-email { background: #eef6ff; border: 1.5px solid #9ec5f5; border-radius: 10px; padding: 16px 18px; margin: 18px 0; }
+      .check-email-title { font-weight: 800; font-size: 1.1rem; margin: 0 0 6px; color: var(--ink); }
+      .check-email p { margin: 0; line-height: 1.55; }
+      .thanks-sub { font-size: 1.05rem; line-height: 1.5; }
+      .no-call { line-height: 1.55; }
+      .risk { margin-top: 26px; font-size: 0.82rem; line-height: 1.55; color: rgba(234, 244, 255, 0.75); }
+      footer.foot { margin-top: 34px; font-size: 0.95rem; color: #bfe3ff; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">The Queen&rsquo;s <span>Rook</span></div>
+        <div class="handle">Agent Launch Labs</div>
+      </header>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="about-heading">
+          <h2 id="about-heading">Automated trading strategy — spec sheet</h2>
+          <p class="body">Connect it to the right Upscale account and it does everything — watches the market, takes the trades, manages the stops, and protects the account. No manual trading required once it is running.</p>
+
+          <div class="tiles">
+            <div class="tile"><div class="k">Platform</div><div class="v">Upscale</div><div class="s">Runs on your Upscale account</div></div>
+            <div class="tile"><div class="k">Automation</div><div class="v">Fully Automatic</div><div class="s">No manual trading required</div></div>
+            <div class="tile"><div class="k">Markets</div><div class="v">BTC &amp; ETH</div><div class="s">Bitcoin and Ethereum only</div></div>
+            <div class="tile"><div class="k">Account</div><div class="v">$10,000+</div><div class="s">API-capable Upscale account</div></div>
+          </div>
+
+          <h2>Performance — the live account it runs on</h2>
+          <div class="perf">
+            <div class="stat"><div class="n">75.8%</div><div class="d">of closed trades profitable — 188 of 248 closed trades on the live account.</div></div>
+            <div class="stat"><div class="n">~18 / day</div><div class="d">trades taken per day on average, fully automatically.</div></div>
+            <div class="stat"><div class="n">&minus;$15.48</div><div class="d">the worst single day on the live account so far.</div></div>
+            <div class="stat"><div class="n">$38.03</div><div class="d">maximum drawdown on the live account so far.</div></div>
+          </div>
+          <p class="soft" style="font-size:0.9rem; margin-top:10px;">Figures from the live account&rsquo;s own trading record, December 2026. Trading involves risk — past performance does not guarantee future results.</p>
+
+          <h2>1 — The account you need</h2>
+          <div class="versus">
+            <div class="box good">
+              <div class="t">Get this one</div>
+              <p>An Upscale account of $10,000 or more that supports API access. That connection is how The Queen&rsquo;s Rook runs on the account and places and manages trades automatically.</p>
+              <p>API access enabled / supported</p>
+            </div>
+            <div class="box bad">
+              <div class="t">Will not work</div>
+              <p>The $5,000 Accelerated account cannot use the API, so The Queen&rsquo;s Rook cannot be put on it. If the account does not support API access, the strategy cannot run on it — no matter the balance.</p>
+              <p>No API access = no automation</p>
+            </div>
+          </div>
+
+          <h2>2 — What you get</h2>
+          <ol class="get">
+            <li><strong>Always watching</strong><span>The Queen&rsquo;s Rook watches the BTC and ETH markets for you, around the clock — so you do not have to sit in front of a chart.</span></li>
+            <li><strong>Trades taken for you</strong><span>Once it is connected, trades are opened and closed automatically on your account. No manual entries, no watching for the moment yourself.</span></li>
+            <li><strong>Stops set and trailed</strong><span>Every trade is managed automatically — stops are set when a trade opens and trailed as the trade moves, so winners can be protected.</span></li>
+            <li><strong>Account protection built in</strong><span>Built-in safeguards work to protect the account while the system runs, so risk is managed even when you are not watching.</span></li>
+          </ol>
+
+          <h2>3 — What it does once it is on the account</h2>
+          <ol class="steps">
+            <li><strong>Watches</strong><span>Monitors BTC and ETH around the clock.</span></li>
+            <li><strong>Takes the trade</strong><span>Enters automatically when the moment is right.</span></li>
+            <li><strong>Sets the stop</strong><span>Places a stop as soon as the trade opens.</span></li>
+            <li><strong>Trails &amp; locks in</strong><span>Trailing stops move with a winning trade to lock in profit as price runs.</span></li>
+            <li><strong>Protects</strong><span>Built-in safeguards guard the account while it runs.</span></li>
+          </ol>
+          <p class="body" style="margin-top:14px;"><strong>In one line:</strong> get an API-capable Upscale account of $10,000 or more, connect The Queen&rsquo;s Rook to it, and it handles the rest — entries, stops, trailing, and account protection, automatically.</p>
+
+          <h2>Pricing</h2>
+          <div class="tiers">
+            <div class="tier"><div class="who">$10,000 Upscale account</div><div class="amt">$49 <small>setup</small></div></div>
+            <div class="tier"><div class="who">$20,000 Upscale account</div><div class="amt">$99 <small>setup</small></div></div>
+            <div class="tier"><div class="who">Larger accounts</div><div class="amt">$149 <small>flat setup</small></div></div>
+          </div>
+          <p class="maint-note">Each tier is a one-time setup price, plus a monthly maintenance fee that keeps your copy of The Queen&rsquo;s Rook running, monitored, and scaled to your account size. Your maintenance fee is confirmed in writing before your system is switched on — you will never be charged a recurring amount you have not seen first.</p>
+        </section>
+
+        <section class="card" id="form-card" aria-labelledby="form-heading">
+          <h1 id="form-heading">Get The Queen&rsquo;s Rook on your account</h1>
+          <p class="price-line">Starting at $49</p>
+          <p class="form-intro">Fill out this information — you will be contacted in writing with your tier&rsquo;s secure payment link and the next steps.</p>
+          <p class="writing-note">Everything is handled <strong>in writing</strong> — there is no phone call. Your phone number is used for <strong>text messages only</strong>.</p>
+
+          <form id="lead-form" action="https://formsubmit.co/718djallday@gmail.com" method="POST">
+            <div class="field">
+              <label for="f-name">Name / nickname</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-email">Email address</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone (optional)</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+              <p class="hint">For text messages only — you will never get a phone call from us.</p>
+            </div>
+            <div class="field">
+              <label for="f-account">Your Upscale account size</label>
+              <select id="f-account" name="account_size" required>
+                <option value="" disabled selected>Choose your account size…</option>
+                <option value="$10,000 account — $49 setup">$10,000 account — $49 setup</option>
+                <option value="$20,000 account — $99 setup">$20,000 account — $99 setup</option>
+                <option value="Larger account (over $20,000) — $149 flat setup">Larger account (over $20,000) — $149 flat setup</option>
+                <option value="No account yet / not sure">No account yet / not sure</option>
+              </select>
+              <p class="hint">The Queen&rsquo;s Rook needs an API-capable Upscale account of $10,000 or more. The $5,000 Accelerated account will not work.</p>
+            </div>
+            <input type="hidden" name="_subject" value="New Queen's Rook lead" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" id="fs-next" value="https://718djallday.github.io/queens-rook/?sent=1" />
+            <textarea name="_autoresponse" hidden aria-hidden="true">Thanks for reaching out! We received your information about The Queen's Rook, and we're glad you found us.
+
+Your follow-up email is on its way with your tier's secure payment link and the steps to connect The Queen's Rook to your Upscale account. If you don't see it in the next few minutes, take a quick peek in your spam or promotions folder.
+
+— Agent Launch Labs</textarea>
+            <button class="submit" type="submit" id="submit-btn">Send — get started</button>
+          </form>
+        </section>
+
+        <section class="card confirm" id="confirm-card" hidden aria-labelledby="confirm-heading">
+          <h1 id="confirm-heading">Thanks, <span id="thanks-name">friend</span>!</h1>
+          <p class="thanks-sub">Your information has been sent — and we've just emailed you too.</p>
+
+          <div class="check-email">
+            <p class="check-email-title">Please check your email</p>
+            <p>We've sent you an email at <strong id="thanks-email">your email address</strong> with more details and further instructions on what happens next. It should arrive in the next few minutes — if you don't see it, take a quick peek in your spam or promotions folder.</p>
+          </div>
+
+          <p class="no-call"><strong>No phone call — ever.</strong> Everything is handled in writing. Your phone number is for text messages only.</p>
+        </section>
+      </div>
+
+      <p class="risk">Risk disclosure: Trading involves substantial risk of loss and is not suitable for every investor. The Queen&rsquo;s Rook is an automation service that runs on your own Upscale account; you keep custody of your account and your funds at all times. Performance figures shown are from one live account&rsquo;s record and do not guarantee future results. This page is not financial advice.</p>
+
+      <footer class="foot">
+        The Queen&rsquo;s Rook · Agent Launch Labs · Starting at $49
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var form = document.getElementById('lead-form');
+        var formCard = document.getElementById('form-card');
+        var confirmCard = document.getElementById('confirm-card');
+        var thanksName = document.getElementById('thanks-name');
+        var thanksEmail = document.getElementById('thanks-email');
+        var submitBtn = document.getElementById('submit-btn');
+        var nextInput = document.getElementById('fs-next');
+
+        form.addEventListener('submit', function () {
+          var name = document.getElementById('f-name').value.trim();
+          var email = document.getElementById('f-email').value.trim();
+          var firstName = name.split(/\s+/)[0] || 'friend';
+          nextInput.value = 'https://718djallday.github.io/queens-rook/?sent=1&name=' +
+            encodeURIComponent(firstName) + '&email=' + encodeURIComponent(email);
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending…';
+        });
+
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('sent') === '1') {
+          var n = params.get('name');
+          var e = params.get('email');
+          if (n) thanksName.textContent = n;
+          if (e) thanksEmail.textContent = e;
+          formCard.hidden = true;
+          confirmCard.hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>
